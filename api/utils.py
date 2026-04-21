@@ -1,4 +1,5 @@
 import re
+from urllib.parse import urlparse
 
 from config import CONF_MAPPER
 from dtos import ConfName
@@ -56,4 +57,9 @@ def display_dict(data: dict) -> dict:
         return truncated_data
     return data
 
-        
+def get_domain(url):
+    """ extracts domain from url """
+    try:
+        return urlparse(url).hostname
+    except Exception:
+        return None

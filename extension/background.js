@@ -7,8 +7,8 @@ const DEFAULT_PRE_DETECTION_SEARCH = false;
 const DEFAULT_PRE_DETECTION_NEWS = false;
 const MONITORED_SITES = ["https://www.thesun.co.uk/health/*/*/"];
 
-const PROXY_URL = 'https://clickguard-179698808618.europe-central2.run.app'; 
-// const PROXY_URL = 'http://127.0.0.1:8080'; 
+// const PROXY_URL = 'https://clickguard-179698808618.europe-central2.run.app'; 
+const PROXY_URL = 'http://127.0.0.1:8080'; 
 
 // set default values for settings on extension start up 
 async function setDefaults() {
