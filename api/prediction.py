@@ -15,7 +15,7 @@ def send_request(prompt: str):
     Returns:
         dict: response from API
     """
-    client = OpenAI(api_key=Config.OPEN_API_KEY)
+    client = OpenAI(api_key=Config.OPENAI_API_KEY)
     res = client.embeddings.create(
         input=prompt,
         model="text-embedding-3-large",

@@ -18,7 +18,7 @@ async def fetch_embedding(session, title: str) -> list | None:
     url = "https://api.openai.com/v1/embeddings"
     headers = {
         "Content-Type": "application/json",
-        "Authorization": f"Bearer {Config.OPEN_API_KEY}"
+        "Authorization": f"Bearer {Config.OPENAI_API_KEY}"
     }
     payload = {
         "model": "text-embedding-3-large",

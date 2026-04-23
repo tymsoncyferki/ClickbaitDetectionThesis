@@ -4,7 +4,7 @@ import json
 from config import Config, logger
 
 def get_spoiling_api_response(title, article_text, model="gpt-4o-mini"):
-    client = OpenAI(api_key=Config.OPEN_API_KEY)
+    client = OpenAI(api_key=Config.OPENAI_API_KEY)
     
     system_prompt = f"""\
         You are a model designed to generate concise, short spoilers from articles as "spoiler".\

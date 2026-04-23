@@ -66,6 +66,8 @@ async def run_detection(html_content: str, url: str = None) -> DetectionResponse
 
     predictions = await predict_titles_async(titles)
     logger.info(f"{get_domain(url) if url else ""} pre-click predictions: {len(predictions.keys())}")
+    for link, prob in predictions.items():
+        logger.info(f"pre-detection prediction: title={titles.get(link)!r} prob={prob}")
     return DetectionResponse(predictions=predictions)
 
 # async def handle_predetection(payload: HTMLPayload) -> DetectionResponse:

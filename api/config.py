@@ -13,7 +13,7 @@ load_dotenv()
 # config
 class Config:
     # open ai api key
-    OPEN_API_KEY = os.getenv("OPEN_API_KEY")
+    OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
     # path to the model used
     MODEL_PATH = os.path.join(os.getcwd(), "models/XGB_1000_dimensions_and_informativeness_measures.pkl")
     # dir path to nltk data
