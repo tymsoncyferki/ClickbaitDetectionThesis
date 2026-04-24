@@ -38,8 +38,8 @@ def extract_title(html_content: str) -> str:
     h1_tag = soup.find('h1')
     title = ''
     if h1_tag:
-        title = h1_tag.get_text()
-    logger.info(f"Extracted title: {title}")
+        title = h1_tag.get_text(strip=True)
+    logger.info(f"post-detection title (repr): {title!r}")
     return title
 
 def predict(title: str, content: str, metrics_dict: dict = None) -> float:
@@ -139,4 +139,5 @@ def handle_extract_and_predict(payload: HTMLPayload, generate_spoiler=True) -> P
     """
     article = handle_extract(payload)
     prediction_response = handle_predict(payload=article, generate_spoiler=generate_spoiler)
+    logger.info(f"{prediction_response}")
     return prediction_response

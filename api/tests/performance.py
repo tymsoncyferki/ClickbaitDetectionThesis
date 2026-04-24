@@ -1,5 +1,5 @@
 import time
-from predetection import handle_google_detection
+from predetection import run_google_detection
 from postdetection import handle_extract_and_predict
 from dtos import HTMLPayload
 import numpy as np
@@ -20,7 +20,7 @@ async def test_predetection():
         # the_sun_times.append(end_time - start_time)
 
         start_time = time.time()
-        await handle_google_detection(str(html))
+        await run_google_detection(str(html))
         end_time = time.time()
         google_times.append(end_time - start_time)
 
