@@ -132,8 +132,59 @@ document.getElementById('addButton').addEventListener('click', () => {
 monitoredSitesInput.addEventListener("keypress", function(event) {
   const addButton = document.getElementById("addButton");
   if (event.key === "Enter") {
-      event.preventDefault(); 
+      event.preventDefault();
       addButton.click();
+  }
+});
+
+// PROXY URL HANDLERS
+
+document.getElementById('saveProxyUrlButton').addEventListener('click', () => {
+  const proxyUrl = document.getElementById('proxyUrlInput').value.trim().replace(/\/+$/, '');
+
+  chrome.storage.sync.set({ proxyUrl: proxyUrl }, () => {
+    const status = document.getElementById('proxyUrlStatus');
+    status.textContent = 'Proxy URL saved.';
+    setTimeout(() => { status.textContent = ''; }, 750);
+  });
+});
+
+document.getElementById('proxyUrlInput').addEventListener("keypress", function(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    document.getElementById('saveProxyUrlButton').click();
+  }
+});
+
+// HEALTH CHECK
+
+document.getElementById('healthCheckButton').addEventListener('click', async () => {
+  const button = document.getElementById('healthCheckButton');
+  const result = document.getElementById('healthCheckResult');
+  const proxyUrl = document.getElementById('proxyUrlInput').value.trim().replace(/\/+$/, '');
+
+  if (!proxyUrl) {
+    result.innerHTML = '<span class="health-fail">No URL provided.</span>';
+    return;
+  }
+
+  button.disabled = true;
+  result.innerHTML = '<span class="spinner"></span>';
+
+  const startedAt = performance.now();
+  try {
+    const response = await fetch(proxyUrl, { method: 'GET' });
+    const elapsed = Math.round(performance.now() - startedAt);
+    if (response.ok) {
+      result.innerHTML = `<span class="health-ok">OK (${response.status}, ${elapsed} ms)</span>`;
+    } else {
+      result.innerHTML = `<span class="health-fail">HTTP ${response.status} (${elapsed} ms)</span>`;
+    }
+  } catch (error) {
+    const elapsed = Math.round(performance.now() - startedAt);
+    result.innerHTML = `<span class="health-fail">Failed: ${error.message} (${elapsed} ms)</span>`;
+  } finally {
+    button.disabled = false;
   }
 });
 
@@ -183,6 +234,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // set monitored sites list
   setMonitoredSites();
+
+  // set proxy URL input
+  chrome.storage.sync.get(["proxyUrl"]).then((result) => {
+    const proxyUrl = result["proxyUrl"];
+    if (typeof proxyUrl !== 'undefined') {
+      document.getElementById("proxyUrlInput").value = proxyUrl;
+    }
+  }).catch((error) => {console.error(error)});
 
 });
   
