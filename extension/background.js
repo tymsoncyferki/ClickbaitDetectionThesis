@@ -7,8 +7,19 @@ const DEFAULT_PRE_DETECTION_SEARCH = false;
 const DEFAULT_PRE_DETECTION_NEWS = false;
 const MONITORED_SITES = ["https://www.thesun.co.uk/health/*/*/"];
 
-// const PROXY_URL = 'https://clickguard-179698808618.europe-central2.run.app'; 
-const PROXY_URL = 'http://127.0.0.1:8080'; 
+// const PROXY_URL = 'https://clickguard-179698808618.europe-central2.run.app';
+// const PROXY_URL = 'https://clickguard-api-82wk.onrender.com';
+const DEFAULT_PROXY_URL = 'http://127.0.0.1:8080';
+
+async function getProxyUrl() {
+    return chrome.storage.sync.get(["proxyUrl"]).then((result) => {
+        const proxyUrl = result["proxyUrl"];
+        if (typeof proxyUrl === 'string' && proxyUrl.length > 0) {
+            return proxyUrl;
+        }
+        return DEFAULT_PROXY_URL;
+    }).catch(() => DEFAULT_PROXY_URL);
+}
 
 // set default values for settings on extension start up 
 async function setDefaults() {
@@ -62,6 +73,18 @@ async function setDefaults() {
     });
     // monitored sites list
     chrome.storage.sync.set({"monitoredSites": MONITORED_SITES});
+    // proxy URL
+    chrome.storage.sync.get(["proxyUrl"]).then((result) => {
+        const proxyUrl = result["proxyUrl"];
+        if (typeof proxyUrl === 'undefined') {
+            console.log("Setting the default for proxyUrl to", DEFAULT_PROXY_URL);
+            chrome.storage.sync.set({["proxyUrl"]: DEFAULT_PROXY_URL});
+        } else {
+            console.log("proxyUrl already set to", proxyUrl);
+        }
+    }).catch((error) => {
+        console.error("Error during setting default proxyUrl:", error);
+    });
 }
 
 setDefaults();
@@ -130,18 +153,20 @@ chrome.runtime.onMessage.addListener(function(message, sender, sendResponse) {
 
         const { sourceUrl, htmlContent, spoilerGeneration } = message.payload;
 
-        const endpointUrl = `${PROXY_URL}/extract_and_predict`;
+        getProxyUrl().then((proxyUrl) => {
+            const endpointUrl = `${proxyUrl}/extract_and_predict`;
 
-        fetch(endpointUrl, {
-            method: "POST",
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                url: sourceUrl,
-                html: htmlContent,
-                generateSpoiler: spoilerGeneration
-            })
+            return fetch(endpointUrl, {
+                method: "POST",
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    url: sourceUrl,
+                    html: htmlContent,
+                    generateSpoiler: spoilerGeneration
+                })
+            });
         })
         .then(response => response.json())
         .then(data => {
@@ -158,20 +183,22 @@ chrome.runtime.onMessage.addListener(function(message, sender, sendResponse) {
         return true;
 
     } else if (message.action === "sendPreDetectionRequest") {
-              
+
         const { sourceUrl, htmlContent } = message.payload;
-    
-        const endpointUrl = `${PROXY_URL}/predetect`;
-    
-        fetch(endpointUrl, {
-            method: "POST",
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                url: sourceUrl,
-                html: htmlContent
-            })
+
+        getProxyUrl().then((proxyUrl) => {
+            const endpointUrl = `${proxyUrl}/predetect`;
+
+            return fetch(endpointUrl, {
+                method: "POST",
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    url: sourceUrl,
+                    html: htmlContent
+                })
+            });
         })
         .then(response => response.json())
         .then(data => {

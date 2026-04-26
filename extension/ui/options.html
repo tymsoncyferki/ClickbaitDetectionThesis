@@ -151,6 +151,24 @@
                 </ul>
             </div>
         </div>
+        <!-- proxy URL section -->
+        <div class="row" style="padding-bottom: 0px;">
+            <div class="col"><h3>API server</h3></div>
+        </div>
+        <div class="row" style="padding-top: 0px; padding-bottom: 0px">
+            <div class="col">URL of the API server. Click the <i><b>Health check</b></i> button to test availability or to wake up the server.</div>
+        </div>
+        <div class="row">
+            <form style="display: flex;">
+                <input id="proxyUrlInput" type="text" class="form-control" placeholder="https://example.com">
+                <button id="saveProxyUrlButton" type="button" class="btn btn-primary">Save</button>
+            </form>
+            <div id="proxyUrlStatus"></div>
+            <div style="display: flex; align-items: center; margin-top: 10px;">
+                <button id="healthCheckButton" type="button" class="btn btn-primary">Health check</button>
+                <div id="healthCheckResult" style="margin-left: 10px;"></div>
+            </div>
+        </div>
     </div>
     <script src="../options.js"></script>
 </body>
