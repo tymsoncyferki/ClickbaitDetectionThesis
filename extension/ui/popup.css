@@ -1,42 +1,60 @@
 body { 
-    position: relative;
-    width: 300px;
-    padding: 15px;
-    background-color: #f8f4e0;
-    /* border: 1px solid black; */
-    text-align: center;
+    width: 320px;
+    margin: 0;
+    background-color: #ffffff;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #2b2d42;
 }
 
-h2 {
-    text-align: center;
-    color: #333;
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e2e8f0;
 }
 
-#optionsButton {
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    color: #333;
+.title-text {
+    color: #4361ee;
+    font-size: 1.1rem;
 }
 
-#checkButton {
-    background-color: #ffdd57;
+.btn-icon {
+    background: transparent;
     border: none;
-    color: #333;
-    font-weight: bold;
-    padding: 10px;
-    margin-top: 10px;
-    border-radius: 5px;
-    width: 80%;
+    padding: 6px;
+    color: #64748b;
+    transition: color 0.2s, transform 0.2s;
+    border-radius: 50%;
 }
 
-#checkButton:hover {
-    background-color: #f1c40f;
+.btn-icon:hover {
+    color: #4361ee;
+    background-color: #e2e8f0;
+    transform: rotate(45deg);
+}
+
+.content-body {
+    padding: 24px 16px;
+    text-align: center;
 }
 
 #responseContent {
-    padding-top: 15px;
-    color: #333;
-    text-align: center;
     font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+#checkButton {
+    background-color: #4361ee;
+    border-color: #4361ee;
+    padding: 10px;
+    transition: all 0.2s ease;
+}
+
+#checkButton:hover {
+    background-color: #3a53cc;
+    border-color: #3a53cc;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(67, 97, 238, 0.3) !important;
 }
